@@ -25,3 +25,12 @@
 
 ## Confidentialite
 Ne jamais ajouter de sauvegarde JSON personnelle au depot.
+
+## Develop - Raccordement IndexedDB (checkpoint technique)
+- `storage-bridge.js` : copie IndexedDB des donnees V1 avec journal local de recuperation.
+- `app.js` : chaque modification conserve localStorage puis declenche une ecriture IndexedDB ordonnee.
+- Au demarrage : priorite au journal de reprise, puis localStorage, puis IndexedDB; aucune suppression de la cle historique.
+- Tests Chromium : creation d'objectif, persistence IndexedDB, rechargement, recuperation sans localStorage, reprise du journal en attente : PASS.
+- Test des recurrents V1 : 10 assertions PASS.
+- **Limite** : stockage IndexedDB conserve encore le schema V1. Il s'agit du pont de compatibilite, pas encore du modele V2 normalise.
+- **A faire** : bascule transactionnelle du modele V2, controle des echecs de quota/transaction, synchronisation des sauvegardes et tests multi-onglets. Ne pas publier sur main.

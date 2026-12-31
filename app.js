@@ -10,7 +10,7 @@ function load(){try{let d=JSON.parse(localStorage.getItem(KEY));return valid(d)?
 let db=load(),page=(()=>{try{const x=sessionStorage.getItem('vb2027-page');return ['vision','goals','calendar','progress','budget','reviews','settings'].includes(x)?x:'vision'}catch{return 'vision'}})(),cal=new Date(2027,0,1),filter='all';
 function ensureExtras(){for(const k of ['subgoals','rewards','recurrences'])if(!Array.isArray(db.settings[k]))db.settings[k]=[];if(!db.settings.occurrences||typeof db.settings.occurrences!=='object')db.settings.occurrences={}}
 ensureExtras();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert('Échec de sauvegarde : '+e.message);return false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));if(typeof globalThis.vbPersist==='function')globalThis.vbPersist(db);return true}catch(e){alert('Échec de sauvegarde : '+e.message);return false}}
 function update(fn){let old=structuredClone(db);fn();ensureExtras();if(!save()){db=old;return false}render();return true}
 function btn(text,fn,cls=''){let b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.onclick=fn;return b}
 function append(where,...items){items.forEach(x=>where.append(x));return where}
@@ -45,4 +45,5 @@ function toggleOccurrence(o){update(()=>{let key=o.id+'|'+o.day;db.settings.occu
 function drawHistory(){let runs=db.metrics.filter(x=>x.kind==='running'&&Math.abs(x.distance-10)<.01&&x.seconds>0).sort((a,b)=>a.date.localeCompare(b.date));if(runs.length<2)return;let box=document.createElement('div');box.innerHTML='<h4>Évolution 10 km</h4>';let max=Math.max(...runs.map(x=>x.seconds));runs.slice(-12).forEach(x=>{let row=document.createElement('div');row.className='row';row.innerHTML=`<span>${date(x.date)}</span><div class="progress" style="width:55%"><span style="width:${Math.round(x.seconds/max*100)}%"></span></div><span>${Math.floor(x.seconds/60)}:${String(x.seconds%60).padStart(2,'0')}</span>`;box.append(row)});$('#runs').append(box)}
 function drawBudgets(){let box=$('#goalBudgets');if(!box)return;db.goals.forEach(g=>{let actions=db.tasks.filter(t=>t.goalId===g.id).reduce((s,t)=>s+(Number(t.budget)||0),0),ops=db.finance.filter(f=>f.goalId===g.id),planned=ops.filter(f=>f.status==='planned'&&f.kind==='expense').reduce((s,f)=>s+Number(f.amount||0),0),actual=ops.filter(f=>f.status==='posted'&&f.kind==='expense').reduce((s,f)=>s+Number(f.amount||0),0);if(!actions&&!planned&&!actual)return;let row=document.createElement('div');row.className='row';row.textContent=g.title+' · Budget actions '+euros(actions)+' · Dépenses prévues '+euros(planned)+' · Réalisées '+euros(actual);box.append(row)});if(!box.children.length)box.textContent='Associe des opérations à tes objectifs pour voir leurs coûts.'}
 
+globalThis.vbApplyState=function(state){if(!valid(state))throw Error('État invalide');db=state;ensureExtras();render()};
 render();
