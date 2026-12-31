@@ -1,22 +1,33 @@
-# Vision Board 2027 - V1.1.0
+# Vision Board 2027 — V1.2.0
 
-## Installation GitHub Pages
-Décompresser le ZIP, puis importer à la racine du dépôt GitHub : `index.html`, `style.css`, `app.js`, `assets/`, `README.md`. Utiliser Pages > Deploy from a branch > main > /(root).
+## Mise à jour sans perte de données
+1. Dans la V1.1 actuellement publiée, ouvrir **Paramètres > Exporter JSON** et conserver la sauvegarde ailleurs que sur GitHub.
+2. Décompresser ce ZIP, puis remplacer à la racine du dépôt GitHub les fichiers `index.html`, `style.css`, `app.js`, `README.md` et le dossier `assets/`. Ne pas effacer le stockage du navigateur.
+3. Vérifier que GitHub Pages publie la nouvelle version.
+4. Dans le même navigateur, les données V1.1 sont relues avec la même clé `vision-board-2027-v1`. Si nécessaire, utiliser **Paramètres > Importer JSON** pour restaurer la sauvegarde.
+5. Ne jamais publier les sauvegardes JSON personnelles sur GitHub.
 
-## Mise à jour depuis V1.0.0
-**Avant de remplacer les fichiers, ouvrir la V1.0.0 dans le navigateur habituel et exporter une sauvegarde JSON.** Ne pas supprimer les données du navigateur. La V1.1 utilise la même clé `localStorage` et le même format de données (version 1). Une sauvegarde JSON de V1.0.0 peut être réimportée depuis Paramètres.
+## Fonctionnalités
+- Vision Board illustré, objectifs personnalisables et archivables.
+- Sous-objectifs à cocher, récompenses associées aux objectifs.
+- Actions, calendrier mensuel, récurrences journalières/hebdomadaires/mensuelles/trimestrielles/semestrielles/annuelles et suivi de chaque occurrence.
+- Historique des mesures et comparaison des temps sur 10 km.
+- Dépenses, revenus, épargne, investissements, budgets par objectif, distinction prévu/réalisé.
+- Bilans hebdomadaires et mensuels à checklist libre.
+- Export/import JSON compatible V1.0 et V1.1, avec confirmation avant remplacement.
 
-## Données personnelles
-Ne jamais publier de fichier JSON contenant les objectifs, revenus ou performances personnels dans le dépôt GitHub. Les données de chaque utilisateur restent locales à son navigateur. Aucune synchronisation entre appareils.
+## Limites à connaître
+- Stockage local au navigateur, sans synchronisation entre appareils ni compte.
+- Les récurrences génèrent des occurrences virtuelles, sans notifications. Pour une récurrence mensuelle le 31, les mois sans 31 n'ont pas d'occurrence.
+- Les graphiques restent simples ; pas de calcul de solde bancaire ni de rapprochement automatique.
+- L'historique de modifications détaillé, les récurrences de versements financières et les tests E2E sur un vrai navigateur restent à compléter avant de qualifier l'application de pleinement fiable.
+- Les opérations prévues ne sont jamais considérées comme réalisées automatiquement.
 
-## Fonctions présentes
-Accueil illustré, objectifs créables/modifiables/archivables, actions et calendrier mensuel, saisie de performances, opérations financières prévues/réalisées, bilans à cocher, export/import JSON avec confirmation.
+## Contrôles techniques
+- `node --check app.js`.
+- `node test_logic.js` : cas de récurrences.
+- ZIP et ressources contrôlés.
+- Les tests sur GitHub Pages et appareils réels restent à réaliser.
 
-## Limites restant à traiter avant version finale
-Récurrences automatiques, sous-objectifs hiérarchiques, récompenses dédiées, graphiques historiques, bilan mensuel automatisé, suivi de soldes par enveloppe, tests E2E sur navigateur réel et PWA installable. Ne pas considérer cette version comme un registre financier certifié.
-
-## Contrôles
-`node --check app.js` : syntaxe JS. Vérification structurelle ZIP et liens des ressources. Tests sur navigateur réel non exécutés dans cet environnement.
-
-## Illustrations
+## Sources des illustrations
 Visual in this file was generated with Microsoft Copilot.
