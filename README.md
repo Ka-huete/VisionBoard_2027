@@ -31,3 +31,8 @@
 
 ## Sources des illustrations
 Visual in this file was generated with Microsoft Copilot.
+
+## Correctif V1.2.1
+- Les étapes sont désormais affichées sous leur objectif avec case à cocher.
+- L'onglet actif est conservé lors d'un rechargement dans le même onglet du navigateur (`sessionStorage`).
+- Même clé et même format `localStorage` : aucune migration de données nécessaire.
