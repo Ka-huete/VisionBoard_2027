@@ -1,28 +1,22 @@
-# Vision Board 2027 — V1.0.0 locale
+# Vision Board 2027 - V1.1.0
 
 ## Installation GitHub Pages
-1. Décompresser le ZIP.
-2. Importer `index.html`, `style.css`, `app.js` et le dossier `assets/` à la racine d'un dépôt GitHub public.
-3. Dans **Settings > Pages**, choisir **Deploy from a branch**, branche `main`, dossier `/ (root)`.
-4. Ouvrir l'URL GitHub Pages une fois le déploiement terminé.
-5. Pour charger les objectifs de Clément : ouvrir **Paramètres > Importer JSON** et sélectionner le fichier privé livré séparément. **Ne jamais importer ce JSON dans le dépôt GitHub.**
+Décompresser le ZIP, puis importer à la racine du dépôt GitHub : `index.html`, `style.css`, `app.js`, `assets/`, `README.md`. Utiliser Pages > Deploy from a branch > main > /(root).
 
-## Données et sécurité
-- Stockage `localStorage` par navigateur, sans synchronisation entre appareils ni authentification.
-- Ne pas utiliser la navigation privée. Exporter régulièrement via **Paramètres > Exporter JSON**.
-- Un ami utilisant un autre navigateur ou appareil commence avec une base vierge.
-- La suppression des données du navigateur efface les données locales, sauf sauvegarde externe.
-- La restauration JSON remplace la base locale après confirmation.
-- Ne pas publier les sauvegardes JSON personnelles sur GitHub.
+## Mise à jour depuis V1.0.0
+**Avant de remplacer les fichiers, ouvrir la V1.0.0 dans le navigateur habituel et exporter une sauvegarde JSON.** Ne pas supprimer les données du navigateur. La V1.1 utilise la même clé `localStorage` et le même format de données (version 1). Une sauvegarde JSON de V1.0.0 peut être réimportée depuis Paramètres.
 
-## Périmètre livré
-Accueil illustré, objectifs modifiables et archivables, tâches datées, calendrier mensuel, mesures de course et autres indicateurs, suivi d'opérations prévues/réalisées, bilans à checklist, sauvegarde/restauration.
+## Données personnelles
+Ne jamais publier de fichier JSON contenant les objectifs, revenus ou performances personnels dans le dépôt GitHub. Les données de chaque utilisateur restent locales à son navigateur. Aucune synchronisation entre appareils.
 
-## Limites connues
-- Pas de synchronisation, d'authentification, de tâches récurrentes automatiques, de calcul des soldes bancaires ou de graphiques avancés.
-- Les opérations préchargées sont des prévisions, jamais des paiements effectués.
-- L'historique de modifications détaillé et les sous-objectifs hiérarchiques sont à renforcer avant une version définitive.
-- Version initiale à valider en navigateur avant usage comme registre financier de référence.
+## Fonctions présentes
+Accueil illustré, objectifs créables/modifiables/archivables, actions et calendrier mensuel, saisie de performances, opérations financières prévues/réalisées, bilans à cocher, export/import JSON avec confirmation.
 
-## Sources des illustrations
+## Limites restant à traiter avant version finale
+Récurrences automatiques, sous-objectifs hiérarchiques, récompenses dédiées, graphiques historiques, bilan mensuel automatisé, suivi de soldes par enveloppe, tests E2E sur navigateur réel et PWA installable. Ne pas considérer cette version comme un registre financier certifié.
+
+## Contrôles
+`node --check app.js` : syntaxe JS. Vérification structurelle ZIP et liens des ressources. Tests sur navigateur réel non exécutés dans cet environnement.
+
+## Illustrations
 Visual in this file was generated with Microsoft Copilot.
